@@ -1,36 +1,124 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jhaezer Anne</title>
+    <title>Jhaezer Anne R. David | Portfolio</title>
+    <!-- Google Font: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>Jhaezer Anne</h1>
-        <p>FUll Stack Web Developer</p>
+    <!-- Sticky Glass Navbar -->
+    <header class="navbar">
+        <div class="logo">Jhaezer<span>.</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
     </header>
 
-    <main>
-        <section id="about">
-            <h2>About Me</h2>
-            <p>ahwhahfsd hsafkhskjh fwala pah no</p>
-        </section>
-
-        <section id="projects">
-            <h2>Projects</h2>
-            <div class="card">
-                <h3>UNOS</h3>
-                <p>Bwait lang</p>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content reveal">
+            <p class="badge">Available for Opportunities</p>
+            <h1>Hi, I'm <span>Jhaezer Anne David</span></h1>
+            <p class="subtitle">Full-Stack Web Developer • 3D Game Designer • UI/UX Designer</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn primary">View Projects</a>
+                <a href="#contact" class="btn secondary">Contact Me</a>
             </div>
-        </section>
-    </main>
+        </div>
+        <div class="hero-image reveal">
+            <!-- Replace src with your actual photo path (e.g., images/profile.jpg) -->
+            <img src="https://via.placeholder.com/320x320.png?text=Your+Photo" alt="Jhaezer Anne David">
+        </div>
+    </section>
 
-    <footer>
-        <p>Contact: jzer@email.com</p>
+    <!-- About & Skills Section -->
+    <section id="about" class="section container">
+        <h2 class="section-title reveal">About & Tech Stack</h2>
+        <p class="about-text reveal">
+            I am a BSIT student specializing in building clean, responsive web applications, interactive 3D simulations, and user-centered interfaces.
+        </p>
+        <div class="skills-grid reveal">
+            <span class="skill-pill">HTML5 & CSS3</span>
+            <span class="skill-pill">JavaScript / TypeScript</span>
+            <span class="skill-pill">React & Tailwind</span>
+            <span class="skill-pill">PHP & Laravel</span>
+            <span class="skill-pill">Python & Django</span>
+            <span class="skill-pill">Unity (C#)</span>
+            <span class="skill-pill">Figma & UI/UX</span>
+        </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="section container">
+        <h2 class="section-title reveal">Featured Projects</h2>
+        <div class="projects-grid">
+
+            <!-- Project Card 1 -->
+            <div class="project-card reveal">
+                <div class="card-image">
+                    <img src="https://via.placeholder.com/600x360.png?text=RGO+Management+System" alt="RGO Management System">
+                </div>
+                <div class="card-content">
+                    <h3>RGO Management System</h3>
+                    <p>Full-stack management portal built with React, TypeScript, Tailwind CSS, and a Laravel + MySQL backend.</p>
+                    <div class="tags">
+                        <span>React</span><span>Laravel</span><span>MySQL</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Card 2 -->
+            <div class="project-card reveal">
+                <div class="card-image">
+                    <img src="https://via.placeholder.com/600x360.png?text=UNOS+3D+Simulation" alt="UNOS Simulation Game">
+                </div>
+                <div class="card-content">
+                    <h3>UNOS: Disaster Simulation</h3>
+                    <p>Scenario-based 3D educational simulation game in Unity (C#) designed for community disaster preparedness.</p>
+                    <div class="tags">
+                        <span>Unity</span><span>C#</span><span>Blender</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Card 3 -->
+            <div class="project-card reveal">
+                <div class="card-image">
+                    <img src="https://via.placeholder.com/600x360.png?text=Campus+Inventory+System" alt="Equipment Inventory System">
+                </div>
+                <div class="card-content">
+                    <h3>Equipment Inventory System</h3>
+                    <p>Campus borrowing and asset tracking web system built with Python Django and responsive UI design.</p>
+                    <div class="tags">
+                        <span>Python</span><span>Django</span><span>Figma</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <footer id="contact" class="footer reveal">
+        <h2>Let's Work Together</h2>
+        <p>Feel free to reach out for collaborations, internships, or web development projects.</p>
+        <div class="socials">
+            <a href="https://github.com/jhaez1234" target="_blank">GitHub</a>
+            <a href="mailto:your.davidjhaezeranne@example.com">Email Me</a>
+        </div>
+        <p class="copyright">© 2026 Jhaezer Anne R. David. Built with HTML, CSS & JS.</p>
     </footer>
 
+    <!-- Scroll Animation Script -->
+    <script src="script.js"></script>
 </body>
 </html>
