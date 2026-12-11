@@ -3,103 +3,249 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jhaezer Anne R. David | Portfolio</title>
-    <!-- Google Font: Poppins -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Jhaezer Anne R. David | BSIT Developer & UI/UX Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Sticky Glass Navbar -->
-    <header class="navbar">
-        <div class="logo">Jhaezer<span>.</span></div>
-        <nav>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+    <!-- Ambient Cursor Glow -->
+    <div class="cursor-glow" id="cursorGlow"></div>
 
-    <!-- Hero Section -->
+    <!-- Subtle Top Scroll Progress Line -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
     <section id="home" class="hero">
-        <div class="hero-content reveal">
-            <p class="badge">Available for Opportunities</p>
-            <h1>Hi, I'm <span>Jhaezer Anne David</span></h1>
-            <p class="subtitle">Full-Stack Web Developer • 3D Game Designer • UI/UX Designer</p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn primary">View Projects</a>
-                <a href="#contact" class="btn secondary">Contact Me</a>
+        <canvas id="particleCanvas"></canvas>
+        <div class="hero-grid-bg"></div>
+
+        <div class="hero-container">
+            <div class="hero-content fade-in">
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    <span>BSIT Dean's Lister • Bulacan State University</span>
+                </div>
+
+                <h1 class="hero-title">
+                    Hi, I'm <br>
+                    <span class="gradient-text">Jhaezer Anne David</span>
+                </h1>
+
+                <div class="terminal-line">
+                    <span class="prompt">&gt;_</span>
+                    <span id="typedText"></span><span class="caret">▋</span>
+                </div>
+
+                <p class="hero-sub">
+                    Full-Stack Web Developer, Simulation Game Designer, and UI/UX Builder with hands-on experience in academic software engineering, sound design, and CICT administrative leadership.
+                </p>
+
+                <!-- Quick Filter & Jump Controls on Top -->
+                <div class="hero-filter-bar">
+                    <span class="filter-label">Explore Works:</span>
+                    <button class="hero-filter-btn active" data-filter="all">All (4)</button>
+                    <button class="hero-filter-btn" data-filter="web">Full-Stack Web (3)</button>
+                    <button class="hero-filter-btn" data-filter="game">Game & Simulation (1)</button>
+                </div>
+
+                <div class="hero-cta-group">
+                    <a href="https://github.com/jhaez1234" target="_blank" class="btn btn-primary magnetic">
+                        GitHub &nearr;
+                    </a>
+                    <button type="button" class="btn btn-glass magnetic" id="copyEmailBtn" data-email="davidjhaezeranne@gmail.com">
+                        Copy Email
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive 3D Floating Profile Card -->
+            <div class="hero-visual fade-in">
+                <div class="profile-card-3d" id="profileCard">
+                    <div class="orbit-ring ring-1"></div>
+                    <div class="orbit-ring ring-2"></div>
+
+                    <div class="profile-img-wrap">
+                        <!-- Palitan ang src ng actual photo mo (hal. Asset/profile.jpg) -->
+                        <img src="Asset\profile.png" alt="Jhaezer Anne R. David">
+                    </div>
+
+                    <div class="float-badge badge-top">
+                        <span class="dot-cyan"></span> Full-Stack &bull; UI/UX
+                    </div>
+                    <div class="float-badge badge-bottom">
+                        <span class="dot-purple"></span> Game Sim &bull; Sound Design
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="hero-image reveal">
-            <!-- Replace src with your actual photo path (e.g., images/profile.jpg) -->
-            <img src="https://via.placeholder.com/320x320.png?text=Your+Photo" alt="Jhaezer Anne David">
-        </div>
+
+        <a href="#projects" class="scroll-indicator">
+            <span>Hover a project below to reveal</span>
+            <div class="mouse-icon"><div class="wheel"></div></div>
+        </a>
     </section>
 
-    <!-- About & Skills Section -->
-    <section id="about" class="section container">
-        <h2 class="section-title reveal">About & Tech Stack</h2>
-        <p class="about-text reveal">
-            I am a BSIT student specializing in building clean, responsive web applications, interactive 3D simulations, and user-centered interfaces.
-        </p>
-        <div class="skills-grid reveal">
-            <span class="skill-pill">HTML5 & CSS3</span>
-            <span class="skill-pill">JavaScript / TypeScript</span>
-            <span class="skill-pill">React & Tailwind</span>
-            <span class="skill-pill">PHP & Laravel</span>
-            <span class="skill-pill">Python & Django</span>
-            <span class="skill-pill">Unity (C#)</span>
-            <span class="skill-pill">Figma & UI/UX</span>
-        </div>
-    </section>
-
-    <!-- Featured Projects Section -->
+    <!-- 2. INTERACTIVE HOVER-TO-REVEAL PROJECT LIST -->
     <section id="projects" class="section container">
-        <h2 class="section-title reveal">Featured Projects</h2>
-        <div class="projects-grid">
+        <div class="section-head flex-head reveal">
+            <div>
+                <span class="eyebrow">// 01. HOVER TO INSPECT PREVIEW CARD</span>
+                <h2 class="section-title">Selected Works</h2>
+            </div>
 
-            <!-- Project Card 1 -->
-            <div class="project-card reveal">
-                <div class="card-image">
-                    <img src="https://via.placeholder.com/600x360.png?text=RGO+Management+System" alt="RGO Management System">
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web">Full-Stack Web</button>
+                <button class="filter-btn" data-filter="game">Game & Simulation</button>
+            </div>
+        </div>
+
+        <div class="project-showcase-list">
+
+            <!-- PROJECT 01: UNOS (Hover reveals card + video trailer) -->
+            <div class="project-item reveal active" data-category="game">
+                <div class="project-header-bar">
+                    <div class="title-cluster">
+                        <span class="proj-index">01</span>
+                        <div>
+                            <h3 class="proj-title">UNOS: 3D Disaster Preparedness Simulation Game</h3>
+                            <span class="proj-sub">4th Year Capstone &bull; Back-End Logic, Sound Design & Research</span>
+                        </div>
+                    </div>
+                    <div class="proj-right">
+                        <span class="proj-pill-badge">Game & Simulation</span>
+                        <span class="proj-arrow">&#8599;</span>
+                    </div>
                 </div>
-                <div class="card-content">
-                    <h3>RGO Management System</h3>
-                    <p>Full-stack management portal built with React, TypeScript, Tailwind CSS, and a Laravel + MySQL backend.</p>
-                    <div class="tags">
-                        <span>React</span><span>Laravel</span><span>MySQL</span>
+
+                <!-- Hover-Revealed Preview Card -->
+                <div class="reveal-drawer">
+                    <div class="reveal-card">
+                        <div class="reveal-media">
+                            <video id="unosVideo" class="reveal-video" poster="https://via.placeholder.com/640x360/0d1324/818cf8?text=UNOS+OFFICIAL+TRAILER" preload="metadata" playsinline>
+                                <source src="Asset/UNOS_Official_Trailer_JCOLLISION_STUDIO.mp4" type="video/mp4">
+                            </video>
+                            <button type="button" class="video-play-pill" id="unosPlayBtn">&#9654; Watch Trailer</button>
+                        </div>
+                        <div class="reveal-info">
+                            <span class="eyebrow">// CAPSTONE SIMULATION</span>
+                            <h4>UNOS: Community Disaster Awareness</h4>
+                            <p>A scenario-based 3D educational simulation game designed for community disaster preparedness awareness. Co-developed back-end logic, immersive sound design, and managed research documentation.</p>
+                            <div class="pill-group">
+                                <span>Game Simulation</span><span>Back-End Logic</span><span>Sound Design</span><span>Technical Research</span>
+                            </div>
+                            <div class="reveal-actions">
+                                <a href="https://github.com/jhaez1234" target="_blank" class="btn btn-primary btn-sm">View Repository &nearr;</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Project Card 2 -->
-            <div class="project-card reveal">
-                <div class="card-image">
-                    <img src="https://via.placeholder.com/600x360.png?text=UNOS+3D+Simulation" alt="UNOS Simulation Game">
+            <!-- PROJECT 02: RGO Management System -->
+            <div class="project-item reveal" data-category="web">
+                <div class="project-header-bar">
+                    <div class="title-cluster">
+                        <span class="proj-index">02</span>
+                        <div>
+                            <h3 class="proj-title">RGO Management System</h3>
+                            <span class="proj-sub">Full-Stack Web Portal &bull; RBAC, Merch Stocks & Reservations</span>
+                        </div>
+                    </div>
+                    <div class="proj-right">
+                        <span class="proj-pill-badge">Full-Stack Web</span>
+                        <span class="proj-arrow">&#8599;</span>
+                    </div>
                 </div>
-                <div class="card-content">
-                    <h3>UNOS: Disaster Simulation</h3>
-                    <p>Scenario-based 3D educational simulation game in Unity (C#) designed for community disaster preparedness.</p>
-                    <div class="tags">
-                        <span>Unity</span><span>C#</span><span>Blender</span>
+
+                <div class="reveal-drawer">
+                    <div class="reveal-card">
+                        <div class="reveal-media">
+                            <img src="https://via.placeholder.com/640x360/0d1324/38bdf8?text=RGO+Management+Portal" alt="RGO Management System">
+                        </div>
+                        <div class="reveal-info">
+                            <span class="eyebrow">// FULL-STACK ARCHITECTURE</span>
+                            <h4>Resource Generation Office Portal</h4>
+                            <p>Role-based web management system supporting Admin, Staff, Internal & External Offices, plus a guest-accessible merchandise stock catalog and facility reservation approval workflow.</p>
+                            <div class="pill-group">
+                                <span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>Laravel</span><span>MySQL</span>
+                            </div>
+                            <div class="reveal-actions">
+                                <a href="https://github.com/jhaez1234/back-end" target="_blank" class="btn btn-primary btn-sm">View Backend Repo &nearr;</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Project Card 3 -->
-            <div class="project-card reveal">
-                <div class="card-image">
-                    <img src="https://via.placeholder.com/600x360.png?text=Campus+Inventory+System" alt="Equipment Inventory System">
+            <!-- PROJECT 03: Chronica Digital Library System -->
+            <div class="project-item reveal" data-category="web">
+                <div class="project-header-bar">
+                    <div class="title-cluster">
+                        <span class="proj-index">03</span>
+                        <div>
+                            <h3 class="proj-title">Chronica: Digital Library System</h3>
+                            <span class="proj-sub">3rd Year Project &bull; Front-End UI/UX & Back-End Contributor</span>
+                        </div>
+                    </div>
+                    <div class="proj-right">
+                        <span class="proj-pill-badge">Full-Stack Web</span>
+                        <span class="proj-arrow">&#8599;</span>
+                    </div>
                 </div>
-                <div class="card-content">
-                    <h3>Equipment Inventory System</h3>
-                    <p>Campus borrowing and asset tracking web system built with Python Django and responsive UI design.</p>
-                    <div class="tags">
-                        <span>Python</span><span>Django</span><span>Figma</span>
+
+                <div class="reveal-drawer">
+                    <div class="reveal-card">
+                        <div class="reveal-media">
+                            <img src="https://via.placeholder.com/640x360/0d1324/34d399?text=Chronica+Digital+Library" alt="Chronica Digital Library System">
+                        </div>
+                        <div class="reveal-info">
+                            <span class="eyebrow">// DIGITAL ARCHIVE & UI</span>
+                            <h4>Chronica Web Platform</h4>
+                            <p>Developed the responsive front-end interface and contributed to back-end catalog functionality using HTML, CSS, JavaScript, and PHP with a focus on clean user experience.</p>
+                            <div class="pill-group">
+                                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span><span>UI/UX</span>
+                            </div>
+                            <div class="reveal-actions">
+                                <a href="https://github.com/jhaez1234" target="_blank" class="btn btn-primary btn-sm">Explore GitHub &nearr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECT 04: School Vehicle Monitoring System -->
+            <div class="project-item reveal" data-category="web">
+                <div class="project-header-bar">
+                    <div class="title-cluster">
+                        <span class="proj-index">04</span>
+                        <div>
+                            <h3 class="proj-title">School Vehicle Monitoring System</h3>
+                            <span class="proj-sub">2nd Year Project &bull; Full-Stack Campus Traffic Logger</span>
+                        </div>
+                    </div>
+                    <div class="proj-right">
+                        <span class="proj-pill-badge">Full-Stack Web</span>
+                        <span class="proj-arrow">&#8599;</span>
+                    </div>
+                </div>
+
+                <div class="reveal-drawer">
+                    <div class="reveal-card">
+                        <div class="reveal-media">
+                            <img src="https://via.placeholder.com/640x360/0d1324/f59e0b?text=Vehicle+Monitoring+System" alt="School Vehicle Monitoring System">
+                        </div>
+                        <div class="reveal-info">
+                            <span class="eyebrow">// CAMPUS SECURITY SYSTEM</span>
+                            <h4>Campus Entry & Exit Vehicle Tracker</h4>
+                            <p>Engineered a full-stack web application using HTML, CSS, JavaScript, and PHP to effectively track, monitor, and log vehicle traffic entering and exiting campus premises.</p>
+                            <div class="pill-group">
+                                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span><span>MySQL</span>
+                            </div>
+                            <div class="reveal-actions">
+                                <a href="https://github.com/jhaez1234" target="_blank" class="btn btn-primary btn-sm">Explore GitHub &nearr;</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -107,18 +253,69 @@
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <footer id="contact" class="footer reveal">
-        <h2>Let's Work Together</h2>
-        <p>Feel free to reach out for collaborations, internships, or web development projects.</p>
-        <div class="socials">
-            <a href="https://github.com/jhaez1234" target="_blank">GitHub</a>
-            <a href="mailto:your.davidjhaezeranne@example.com">Email Me</a>
+    <!-- 3. PORTFOLIO SUMMARY & CREDENTIALS -->
+    <section class="section container">
+        <div class="section-head reveal">
+            <span class="eyebrow">// 02. SUMMARY & CREDENTIALS</span>
+            <h2 class="section-title">Portfolio Overview</h2>
         </div>
-        <p class="copyright">© 2026 Jhaezer Anne R. David. Built with HTML, CSS & JS.</p>
+
+        <div class="summary-strip reveal">
+            <div class="summary-box">
+                <span class="summary-num">04</span>
+                <div>
+                    <strong>Core Software & Game Builds</strong>
+                    <p>2nd Year to 4th Year Capstone & system portals</p>
+                </div>
+            </div>
+            <div class="summary-box">
+                <span class="summary-num">Web + 3D</span>
+                <div>
+                    <strong>End-to-End Engineering</strong>
+                    <p>PHP/Laravel, React, MySQL, UI/UX, and Game Simulation</p>
+                </div>
+            </div>
+            <div class="summary-box">
+                <span class="summary-num">RAITE '26</span>
+                <div>
+                    <strong>5th Place Finalist & Dean's Lister</strong>
+                    <p>Bulacan State University • CICT Student Assistant</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="credentials-grid reveal">
+            <div class="cred-card">
+                <h4>Technical Stack</h4>
+                <div class="pill-group">
+                    <span>Full-Stack Web</span><span>Mobile App Dev</span><span>Java</span><span>JavaScript</span><span>PHP & Laravel</span><span>React</span><span>MySQL</span><span>Figma</span><span>Sound Design</span>
+                </div>
+            </div>
+
+            <div class="cred-card">
+                <h4>Honors & Certifications</h4>
+                <ul class="ach-list">
+                    <li><strong>5th Place Finalist</strong> — North Luzon AI Image Prompting (RAITE 2026)</li>
+                    <li><strong>Consistent Dean's Lister</strong> — Bulacan State University (2023 – Present)</li>
+                    <li><strong>Salesforce Virtual Internship</strong> — Training & Certificate (2025)</li>
+                    <li><strong>Cisco Certified Badges</strong> — Network Security, Troubleshooting & Hardware</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- MINIMAL FOOTER -->
+    <footer class="footer container reveal">
+        <div class="footer-row">
+            <span>&copy; 2026 Jhaezer Anne R. David &bull; Sta. Maria, Bulacan</span>
+            <div class="footer-links">
+                <a href="https://github.com/jhaez1234" target="_blank">GitHub</a>
+                <a href="mailto:davidjhaezeranne@gmail.com">davidjhaezeranne@gmail.com</a>
+                <button type="button" class="copy-link" id="copyEmailBtnFooter" data-email="davidjhaezeranne@gmail.com">Copy Email</button>
+            </div>
+        </div>
     </footer>
 
-    <!-- Scroll Animation Script -->
     <script src="script.js"></script>
 </body>
 </html>
